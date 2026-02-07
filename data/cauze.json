@@ -1,0 +1,183 @@
+[
+    {
+        "Cod categorie": "00001",
+        "Nume categorie": "Boală obişnuită sau accidente nelegate de muncă ",
+        "Comentarii": "",
+        "Subcategorii": [
+            {
+                "Cod subcategorie": "10001",
+                "Nume subcategorie": "Boală obişnuită",
+                "Cuantum": "",
+                "Beneficiari": "persoana asigurată/șomer",
+                "Limite": "1. până la 180 zile pe parcursul unui an, inclusiv cu trecere de la un an la altul;                                                                    2. pentru șomer până la 30 zile ; \n3. până la 14 zie de către medicul de familie;\n 4. fiecare ",
+                "Comentarii": "poate fi introdus retroactiv",
+                "Reguli validare": {
+                    "max_days": 180,
+                    "interval_years": 1,
+                    "error_message": "Perioada maximă permisă este de 180 zile în 1 an(e)."
+                }
+            },
+            {
+                "Cod subcategorie": "10002",
+                "Nume subcategorie": "Boală obişnuită 100% din prima zi",
+                "Cuantum": 1.0,
+                "Beneficiari": "persoana asigurată cu tuberculoză, boală oncologică, SIDA ",
+                "Limite": "până la 365 zile timp de 2 ani, fără a include termenii codului 10001;            ",
+                "Comentarii": "",
+                "Reguli validare": {
+                    "max_days": 365,
+                    "interval_years": 2,
+                    "error_message": "Perioada maximă permisă este de 365 zile în 2 an(e)."
+                }
+            },
+            {
+                "Cod subcategorie": "10003",
+                "Nume subcategorie": "Boală obişnuită din prima zi",
+                "Cuantum": "",
+                "Beneficiari": "femeia gravidă",
+                "Limite": "fără restricții",
+                "Comentarii": "",
+                "Reguli validare": {
+                    "max_days": null,
+                    "interval_years": null,
+                    "error_message": "Nu există limitări pentru perioada permisă."
+                }
+            }
+        ]
+    },
+    {
+        "Cod categorie": "00002",
+        "Nume categorie": "Îngrijirea copilului bolnav",
+        "Comentarii": "",
+        "Subcategorii": [
+            {
+                "Cod subcategorie": "20001",
+                "Nume subcategorie": "Îngrijirea copilului bolnav pînă la 10 ani",
+                "Cuantum": "",
+                "Beneficiari": "persoana asigurată (părinte, tutore, reprezentant legal, bunică, bunel)",
+                "Limite": "1. până la 14 zile în condiții de ambulator pentru un caz de boală; 2.până la 30 zile în condiții de staționar; 3.pănă la 60 zile cumulativ pe parcursul unui an calendaristic pentru un copil",
+                "Comentarii": "",
+                "Reguli validare": {
+                    "max_days": 14,
+                    "interval_years": null,
+                    "error_message": "Perioada maximă permisă este de 14 zile."
+                }
+            },
+            {
+                "Cod subcategorie": "20003",
+                "Nume subcategorie": "Îngrijirea copilului bolnav pînă la 18 ani",
+                "Cuantum": "",
+                "Beneficiari": "",
+                "Limite": "",
+                "Comentarii": "",
+                "Reguli validare": {
+                    "max_days": null,
+                    "interval_years": null,
+                    "error_message": "Reguli specifice nu sunt definite."
+                }
+            },
+            {
+                "Cod subcategorie": "20004",
+                "Nume subcategorie": "Îngrijirea copilului bolnav pînă la 18 ani toată perioada ",
+                "Cuantum": "",
+                "Beneficiari": "",
+                "Limite": "fără restricții pentru toată perioada de îngrijire a copilului",
+                "Comentarii": "copilul imobilizat într-un aparat gipsat ori este supus unor intervenții chirurgicale complexe, suferă de maladie oncologică, tuberculoză, SIDA,",
+                "Reguli validare": {
+                    "max_days": null,
+                    "interval_years": null,
+                    "error_message": "Nu există limitări pentru perioada permisă."
+                }
+            }
+        ]
+    },
+    {
+        "Cod categorie": "00003",
+        "Nume categorie": "Maternitate",
+        "Comentarii": "",
+        "Subcategorii": [
+            {
+                "Cod subcategorie": "30001",
+                "Nume subcategorie": "Maternitate persoanei asigurate/șomeri",
+                "Cuantum": "",
+                "Beneficiari": "persoana asigurată (femeia gravidă/ sau soțul femeii gravide la întreținerea căruia se află)",
+                "Limite": "1. 126 zile; 2. 140 zile; 3. 182 zile",
+                "Comentarii": "se acordă integral, și poate fi introdus retroactiv timp de un an după nașterea copilului. ",
+                "Reguli validare": {
+                    "max_days": null,
+                    "interval_years": null,
+                    "error_message": "Reguli specifice nu sunt definite."
+                }
+            },
+            {
+                "Cod subcategorie": "30002",
+                "Nume subcategorie": "Maternitate soţia aflată la întreţinerea soţului asigurat",
+                "Cuantum": "",
+                "Beneficiari": "",
+                "Limite": "",
+                "Comentarii": "",
+                "Reguli validare": {
+                    "max_days": null,
+                    "interval_years": null,
+                    "error_message": "Reguli specifice nu sunt definite."
+                }
+            },
+            {
+                "Cod subcategorie": "30003",
+                "Nume subcategorie": "Maternitate prelungire 14 zile",
+                "Cuantum": "",
+                "Beneficiari": "",
+                "Limite": " 14 zile cu ziua următoare după ultima zi a concediului de maternitate eliberat ",
+                "Comentarii": "",
+                "Reguli validare": {
+                    "max_days": null,
+                    "interval_years": null,
+                    "error_message": "Reguli specifice nu sunt definite."
+                }
+            },
+            {
+                "Cod subcategorie": "30004",
+                "Nume subcategorie": "Maternitate. Adoptie",
+                "Cuantum": "",
+                "Beneficiari": "persoana asigurată ",
+                "Limite": "1. 56 zile; 2.70 zile",
+                "Comentarii": "integral",
+                "Reguli validare": {
+                    "max_days": null,
+                    "interval_years": null,
+                    "error_message": "Reguli specifice nu sunt definite."
+                }
+            }
+        ]
+    },
+    {
+        "Cod categorie": "00004",
+        "Nume categorie": "Accident de muncă sau o boală profesională",
+        "Comentarii": "",
+        "Subcategorii": []
+    },
+    {
+        "Cod categorie": "00005",
+        "Nume categorie": "Protezare",
+        "Comentarii": "se acordă numai în condițiii de staționar",
+        "Subcategorii": []
+    },
+    {
+        "Cod categorie": "00006",
+        "Nume categorie": "Carantina",
+        "Comentarii": "conform perioadei pentru prevenirea îmbolnăvirii cu maladii contagioase, conform actelor normative aprobate de MS",
+        "Subcategorii": []
+    },
+    {
+        "Cod categorie": "00006",
+        "Nume categorie": "Tratament balneosanatorial adult",
+        "Comentarii": "În caz de tratament balneosanatorial (ambulatoriu, staţionar), indemnizaţia se stabileşte dacă durata concediului anual (de bază şi suplimentar) nu este suficientă pentru efectuarea tratamentului şi deplasarea tur-retur la aceste instituţii.\nAsiguratului trimis în instituţiile balneosanatorialenemijlocit din secţiile spitaliceşti certificatul se eliberează pentru toată perioada aflării în sanatoriu.",
+        "Subcategorii": []
+    },
+    {
+        "Cod categorie": "00007",
+        "Nume categorie": "Tratament balneosanatorial copil",
+        "Comentarii": "pe toata perioada aflării copilului cu dizabilități la tratament balneosanatorial (inclusiv pe durata călătoriei tur-retur)",
+        "Subcategorii": []
+    }
+]

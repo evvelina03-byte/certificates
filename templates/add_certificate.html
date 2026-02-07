@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8" />
+    <title>Adaugă Certificat Medical</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <script>
+        function updateSubcategories() {
+            const causes = {{ causes | tojson }};
+            const categorySelect = document.getElementById('category_code');
+            const subcategoryContainer = document.getElementById('subcategory_container');
+            const subcategorySelect = document.getElementById('subcategory_code');
+            const selectedCatCode = categorySelect.value;
+
+            subcategorySelect.innerHTML = '';
+            subcategorySelect.removeAttribute('required');
+
+            const category = causes.find(c => c['Cod categorie'] === selectedCatCode);
+
+            if (category && category['Subcategorii'] && category['Subcategorii'].length > 0) {
+                subcategoryContainer.style.display = 'block';
+
+                category['Subcategorii'].forEach(subcat => {
+                    const option = document.createElement('option');
+                    option.value = subcat['Cod subcategorie'];
+                    option.text = subcat['Nume subcategorie'];
+                    subcategorySelect.appendChild(option);
+                });
+
+                subcategorySelect.setAttribute('required', 'required');
+            } else {
+                subcategoryContainer.style.display = 'none';
+            }
+        }
+
+        window.onload = () => {
+            updateSubcategories();
+            document.getElementById('category_code').addEventListener('change', updateSubcategories);
+
+            document.getElementById('idnp').addEventListener('input', function() {
+                const idnpVal = this.value;
+                if(idnpVal.length === 13){
+                    fetch(`/get_persoana/${idnpVal}`)
+                        .then(response => {
+                            if (!response.ok) throw new Error('Persoana nu gasita');
+                            return response.json();
+                        })
+                        .then(data => {
+                            document.getElementById('name').value = data.nume + ' ' + data.prenume;
+                            document.getElementById('insured_status').value = data.statut;
+                        })
+                        .catch(() => {
+                            document.getElementById('name').value = '';
+                            document.getElementById('insured_status').value = '';
+                        });
+                } else {
+                    document.getElementById('name').value = '';
+                    document.getElementById('insured_status').value = '';
+                }
+            });
+        }
+    </script>
+</head>
+<body class="container my-5">
+    <h2 class="mb-4">Adaugă Certificat Medical</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" action="{{ url_for('add_certificate') }}">
+        <fieldset class="border p-3 mb-4">
+            <legend class="w-auto px-2">Date Pacient</legend>
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label for="idnp" class="form-label">IDNP</label>
+                    <input type="text" name="idnp" id="idnp" class="form-control" required pattern="\d{13}" title="13 cifre exacte" />
+                </div>
+                <div class="col-md-4">
+                    <label for="name" class="form-label">Nume și Prenume</label>
+                    <input type="text" name="name" id="name" class="form-control" required />
+                </div>
+                <div class="col-md-4">
+                    <label for="insured_status" class="form-label">Statut Asigurat</label>
+                    <input type="text" name="insured_status" id="insured_status" class="form-control" />
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset class="border p-3 mb-4">
+            <legend class="w-auto px-2">Date Certificat</legend>
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label for="issue_date" class="form-label">Data Emiterii</label>
+                    <input type="date" name="issue_date" id="issue_date" class="form-control" required />
+                </div>
+                <div class="col-md-4">
+                    <label for="period_start" class="form-label">Perioada - De la</label>
+                    <input type="date" name="period_start" id="period_start" class="form-control" required />
+                </div>
+                <div class="col-md-4">
+                    <label for="period_end" class="form-label">Perioada - Până la</label>
+                    <input type="date" name="period_end" id="period_end" class="form-control" required />
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="category_code" class="form-label">Categorie</label>
+                    <select name="category_code" id="category_code" class="form-select" required>
+                        {% for cause in causes %}
+                            <option value="{{ cause['Cod categorie'] }}">{{ cause['Nume categorie'] }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6" id="subcategory_container">
+                    <label for="subcategory_code" class="form-label">Subcategorie</label>
+                    <select name="subcategory_code" id="subcategory_code" class="form-select" required>
+                    </select>
+                </div>
+            </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn-success">Adaugă Certificat</button>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary ms-2">Înapoi</a>
+    </form>
+</body>
+</html>

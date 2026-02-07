@@ -1,0 +1,20 @@
+[
+  {
+    "idnp": "1234567890123",
+    "nume": "Popescu",
+    "prenume": "Ion",
+    "statut_asigurat": "Asigurat"
+  },
+  {
+    "idnp": "9876543210987",
+    "nume": "Ionescu",
+    "prenume": "Maria",
+    "statut_asigurat": "Neasigurat"
+  },
+  {
+    "idnp": "5556667778889",
+    "nume": "Georgescu",
+    "prenume": "Alexandru",
+    "statut_asigurat": "Asigurat"
+  }
+]
